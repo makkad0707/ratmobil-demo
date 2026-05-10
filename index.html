@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rat-Mobil | Mobilna Wulkanizacja i Pomoc Drogowa 24/7 | Leszno</title>
+    <style>
+        /* Stylistyka: Awaryjna, Agresywna, Czytelna */
+        :root {
+            --bg-dark: #121212;
+            --bg-card: #1f1f1f;
+            --yellow: #eab308; /* Kolor z logo */
+            --red: #dc2626; /* Kolor napisu z logo */
+            --text-light: #f3f4f6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--bg-dark); color: var(--text-light); line-height: 1.6; overflow-x: hidden; }
+
+        /* Nawigacja */
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 5vw; background: #000; position: sticky; top: 0; z-index: 100; border-bottom: 2px solid var(--yellow); }
+        .logo { font-size: 26px; font-weight: 900; letter-spacing: 1px; color: var(--yellow); text-transform: uppercase; z-index: 101; font-style: italic; }
+        .logo span { color: var(--red); }
+        
+        nav ul { display: flex; list-style: none; gap: 20px; align-items: center; margin: 0; }
+        nav ul li a { text-decoration: none; color: var(--text-light); font-size: 15px; font-weight: bold; text-transform: uppercase; transition: 0.3s; }
+        nav ul li a:hover { color: var(--yellow); }
+
+        /* Hamburger Menu */
+        .hamburger { display: none; flex-direction: column; gap: 6px; cursor: pointer; z-index: 101; }
+        .hamburger span { width: 30px; height: 4px; background-color: var(--yellow); transition: all 0.3s ease; border-radius: 2px; }
+        .mobile-only { display: none; }
+
+        /* Przyciski */
+        .btn { display: inline-flex; align-items: center; justify-content: center; padding: 15px 30px; background-color: var(--red); color: white; text-decoration: none; font-size: 18px; font-weight: 900; text-transform: uppercase; border-radius: 5px; transition: 0.3s; border: none; cursor: pointer; }
+        .btn:hover { background-color: #b91c1c; transform: scale(1.05); }
+        .btn-yellow { background-color: var(--yellow); color: black; }
+        .btn-yellow:hover { background-color: #ca8a04; }
+
+        /* Animacja pulsowania dla telefonu */
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(220, 38, 38, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+        }
+        .btn-pulse { animation: pulse 2s infinite; }
+
+        /* Sekcje */
+        section { padding: 80px 5vw; max-width: 1200px; margin: 0 auto; }
+        h2 { font-size: 36px; font-weight: 900; text-align: center; margin-bottom: 50px; text-transform: uppercase; color: var(--yellow); }
+        h2 span { color: white; }
+
+        /* Hero */
+        .hero { 
+            height: 85vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), 
+                        url('https://scontent.fktw1-1.fna.fbcdn.net/v/t39.30808-6/469570181_122174332766044492_6375321555700359595_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=104&ccb=1-7&_nc_sid=2a1932&_nc_ohc=Q-I3uBWIkUsQ7kNvwG56WBC&_nc_oc=AdrRq8rkmvNuIGgDZY2ufxMt6WmMC719nYnxFmipgYbfuKSLb6jLIkFC3Pbw703yr40&_nc_zt=23&_nc_ht=scontent.fktw1-1.fna&_nc_gid=DVrIZ055cMHigYifulEX7A&_nc_ss=7b2a8&oh=00_Af6M4TIcKiEkIPb_GlsgJWqDVw3O0pnZ5S5C14Q2ZuYHzA&oe=6A06B0E1') center/cover; 
+            border-bottom: 5px solid var(--red);
+        }
+        .hero-content { max-width: 800px; }
+        .badge { background: var(--yellow); color: black; padding: 5px 15px; font-weight: 900; font-size: 18px; border-radius: 20px; margin-bottom: 20px; display: inline-block; text-transform: uppercase; }
+        .hero-content h1 { font-size: 50px; font-weight: 900; margin-bottom: 20px; text-transform: uppercase; color: white; text-shadow: 2px 2px 5px black; }
+        .hero-content p { font-size: 22px; margin-bottom: 40px; color: #ddd; font-weight: bold; }
+        
+        .huge-phone-btn { display: inline-block; font-size: 32px; padding: 20px 40px; border-radius: 10px; width: 100%; max-width: 500px; margin: 0 auto; }
+
+        /* Usługi (Karty) */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .service-card { background: var(--bg-card); padding: 30px; border-radius: 8px; text-align: center; border-top: 4px solid var(--yellow); }
+        .service-card h3 { font-size: 22px; margin-bottom: 15px; color: white; text-transform: uppercase; }
+        .service-card .price { display: inline-block; background: var(--red); color: white; padding: 5px 10px; font-weight: bold; border-radius: 4px; margin-bottom: 15px; }
+        .service-card p { color: #aaa; }
+
+        /* Opinie */
+        .reviews-section { background-color: #000; }
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .review-card { background: var(--bg-card); padding: 40px; border-radius: 8px; border-left: 5px solid var(--yellow); }
+        .stars { color: var(--yellow); font-size: 24px; margin-bottom: 15px; }
+        .review-text { font-style: italic; margin-bottom: 20px; color: #ccc; }
+        .review-author { font-weight: 900; text-transform: uppercase; color: var(--red); }
+
+        /* Stopka */
+        footer { background: #000; padding: 60px 5vw; border-top: 1px solid #333; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; }
+        .footer-col h4 { color: var(--yellow); margin-bottom: 20px; font-weight: 900; text-transform: uppercase; }
+        .footer-col p { margin-bottom: 10px; color: #aaa; font-weight: bold; }
+        .footer-col a { color: white; text-decoration: none; }
+        .footer-col a:hover { color: var(--red); }
+
+        /* Wersja Mobilna */
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            nav ul { position: fixed; top: 0; right: -100%; width: 85%; height: 100vh; background-color: #000; flex-direction: column; justify-content: center; gap: 40px; transition: right 0.4s ease; border-left: 2px solid var(--yellow); }
+            nav ul.active { right: 0; }
+            .mobile-only { display: block; }
+            
+            .hero-content h1 { font-size: 32px; }
+            .huge-phone-btn { font-size: 24px; padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Rat-<span>Mobil</span></div>
+        
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <ul id="navMenu">
+            <li><a href="#uslugi" onclick="toggleMenu()">Usługi</a></li>
+            <li><a href="#opinie" onclick="toggleMenu()">Opinie</a></li>
+            <li><a href="#kontakt" onclick="toggleMenu()">Kontakt</a></li>
+            <li class="mobile-only"><a href="tel:608566243" class="btn btn-pulse">ZADZWOŃ: 608 566 243</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <div class="badge">Czynne całą dobę 24/7</div>
+            <h1>Awaria? Przebita opona?<br>Jesteśmy w drodze.</h1>
+            <p>Mobilna wulkanizacja i pomoc drogowa. Dojazd do klienta w Lesznie i okolicach.</p>
+            
+            <a href="tel:608566243" class="btn btn-pulse huge-phone-btn">📞 608 566 243</a>
+        </div>
+    </header>
+
+    <section id="uslugi">
+        <h2>Nasze <span>Usługi</span></h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Mobilna Wulkanizacja</h3>
+                <div class="price">Od 100 zł</div>
+                <p>Naprawa i wymiana opon (nawet 22-calowe felgi!) bezpośrednio u Ciebie na podjeździe lub na drodze.</p>
+            </div>
+            <div class="service-card">
+                <h3>Pomoc Drogowa</h3>
+                <div class="price">24/7</div>
+                <p>Szybka reakcja w razie awarii. Odpalanie z kabli, dowóz paliwa, drobne naprawy na miejscu zdarzenia.</p>
+            </div>
+            <div class="service-card">
+                <h3>Autolaweta / Transport</h3>
+                <div class="price">Wycena ind.</div>
+                <p>Bezpieczny transport samochodów osobowych i dostawczych do warsztatu lub pod wskazany adres.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="opinie" class="reviews-section">
+        <h2>Co mówią <span>klienci?</span></h2>
+        <p style="text-align: center; color: #aaa; margin-bottom: 40px; font-weight: bold;">100% poleca (Średnia 5.0 ⭐)</p>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Serdecznie polecam firmę. Bardzo fachowa i przede wszystkim szybka usługa. Profesjonalny sprzęt, miła obsługa. Chciałbym podkreślić usługa wykonana w niedzielę, bo właśnie wtedy zastała mnie nie miła niespodzianka w postaci przebitej opony. Polecam"</p>
+                <div class="review-author">Łukasz Stanowski</div>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Jak najbardziej polecam. Jedyna osoba w mieście, która potrafiła pomóc w sobotę w nagłym przypadku a do tego miała techniczne możliwości naprawy opony z 22 calowej felgi! Wszystko szybko i sprawnie. Dziękuję za pomoc :)"</p>
+                <div class="review-author">Jakub Szynkarek</div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="kontakt">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Rat-Mobil</h4>
+                <p>Mobilna Wulkanizacja</p>
+                <p>Pomoc Drogowa i Autolaweta</p>
+            </div>
+            <div class="footer-col">
+                <h4>Szybki Kontakt</h4>
+                <p>📞 <a href="tel:608566243" style="font-size: 20px; color: var(--yellow);">608 566 243</a></p>
+                <p>✉️ <a href="mailto:ratajczak.mobil@gmail.com">ratajczak.mobil@gmail.com</a></p>
+                <p>📍 ul. Jana Stanisławskiego 18, 64-100 Leszno</p>
+            </div>
+            <div class="footer-col">
+                <h4>Godziny Pracy</h4>
+                <p style="color: var(--red); font-size: 20px;">Czynne całą dobę 24/7</p>
+                <p>Poniedziałek - Niedziela</p>
+                <p style="margin-top: 15px;"><a href="https://www.facebook.com/p/Rat-Mobil-Mobilna-wulkanizacja-i-Pomoc-drogowa-61551334772573/" target="_blank" style="text-decoration: underline;">Znajdź nas na Facebooku</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
